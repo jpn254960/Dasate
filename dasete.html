@@ -18,14 +18,37 @@
         .chat-message {
             animation: slideIn 0.3s ease-out;
         }
+        #painel_mob {
+            z-index: 100;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.349);
+            position: fixed;
+            top: 0px;
+            display: none;
+            flex-direction: column;
+            width: 100vw;
+            height: 200px;
+            background-color: white;
+            justify-content: space-around;
+        }
         @keyframes slideIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        @media (min-width: 768px) {
+            #painel_mob {
+                visibility: collapse;
+                height: 0px;
+            }
         }
     </style>
 </head>
 <body class="bg-gray-50">
     <!-- Header -->
+        <div id="painel_mob" class="hidden md:hidden p-4 border-b border-blue-100">
+                <button onclick="showTab('blog')" id="tab-blog" class="tab-button text-gray-700 hover:text-blue-600 font-medium transition-colors border-b-2 border-transparent">Blog</button>
+                <button onclick="showTab('planos')" id="tab-planos" class="tab-button text-gray-700 hover:text-blue-600 font-medium transition-colors border-b-2 border-transparent">Planos</button>
+                <button onclick="showTab('ouvidoria')" id="tab-ouvidoria" class="tab-button text-gray-700 hover:text-blue-600 font-medium transition-colors border-b-2 border-transparent">Ouvidoria</button>
+        </div>
     <header class="bg-white shadow-sm border-b border-blue-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-4">
@@ -384,8 +407,9 @@
 
     <script>
 
-
-      var pots = [
+        const header = document.querySelector('header')
+        const menu_mb = document.getElementById('painel_mob')
+        var pots = [
   {
     user: "MA",
     name: "Mães Atípicas",
@@ -490,6 +514,7 @@
 
         // Sistema de Abas
         function showTab(tabName) {
+            menu_mb.style.display = 'none';
             // Esconder todas as abas
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.add('hidden');
@@ -522,7 +547,7 @@
 
         // Menu mobile
         function toggleMobileMenu() {
-            alert('Menu mobile - funcionalidade em desenvolvimento');
+            menu_mb.style.display = 'flex';
         }
 
         // Formulário de contato
